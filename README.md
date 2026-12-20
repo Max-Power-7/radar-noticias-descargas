@@ -1,0 +1,60 @@
+# Radar de Noticias · Descargas
+
+Aquí se publican los instaladores de **Radar de Noticias**: reúne las noticias de los medios de Bolivia en un solo lugar y las ordena por cercanía. Primero va **Santa Cruz de la Sierra**, luego el área metropolitana, el departamento, el país y el mundo.
+
+Este repositorio solo contiene las descargas, que están en [Releases](https://github.com/Max-Power-7/radar-noticias-descargas/releases). El código se mantiene en otro repositorio.
+
+## Qué descargar
+
+| App | Archivo | Para | Estado |
+| --- | --- | --- | --- |
+| **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.3.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.3.0) |
+| **Android** | `RadarNoticias-<versión>.apk` | Celulares con Android. | En desarrollo |
+
+Cada app tiene sus propias versiones. Las etiquetas de la app de escritorio empiezan con `escritorio-v` y las de Android con `android-v`. La tabla de arriba siempre apunta a la última versión de cada una.
+
+## Qué hace
+
+- **Una sola portada para todos los medios:** El Deber, Unitel, Red Uno, El Mundo, Eju!, La Razón, Los Tiempos, ABI y una treintena más.
+- **Ordena por cercanía:** lo de tu ciudad primero, con la zona o el municipio de cada noticia. También marca el tema y las alertas (cortes, bloqueos, incendios, clima…). Si varios medios publican la misma historia, la une en una sola.
+- **«La edición»:** todas las noticias por secciones, como un diario impreso. Tiene búsqueda por titular o contenido, filtros por fecha, cercanía, tema, medio y departamento, varios órdenes y páginas.
+- **«El patio»:** un repartidor en bicicleta lanza al césped las noticias nuevas de hoy. Recogerlas solo las marca como vistas. Tiene su propia radio lofi según la hora y sonidos de aves y grillos, que se pueden apagar.
+- **Compartir** por WhatsApp, Facebook, X, Telegram o correo, siempre con el enlace original del medio.
+- **Avisos de Windows** para lo que pasa en tu ciudad y para las alertas del departamento.
+- Temas claro, atardecer y oscuro que cambian solos según la hora.
+
+Se inspira en los diarios impresos de siempre y en el canillita que dejaba el periódico en el patio de la casa.
+
+## Cómo instalar la app de escritorio
+
+1. Descarga `RadarNoticias-Instalador-<versión>.exe` de la [versión de escritorio más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.3.0).
+2. Ábrelo con doble clic. Windows puede mostrar «Windows protegió su PC» porque el instalador no tiene una firma comercial. Elige **Más información → Ejecutar de todas formas**.
+3. Marca si quieres que el radar se encienda al iniciar Windows y pulsa **Instalar**. No pide permisos de administrador.
+4. El radar se enciende y se abre en tu navegador (`http://localhost:4700`).
+
+Después:
+
+- El acceso **«Radar de Noticias»** del escritorio abre un panel con un **interruptor** para encenderlo y apagarlo. Apagado, no busca noticias; las que ya juntó siguen guardadas.
+- Con el radar encendido, cerrar el panel lo deja junto al reloj de Windows.
+- Para actualizar, instala la versión nueva encima de la anterior: conserva tus noticias.
+- Para desinstalar: **Configuración › Aplicaciones › Aplicaciones instaladas › Radar de Noticias**.
+
+En las notas de cada versión está la huella SHA-256 del archivo, para comprobar que no se modificó. En PowerShell se calcula con `Get-FileHash .\RadarNoticias-Instalador-<versión>.exe`.
+
+## Por qué funciona en tu PC
+
+El radar corre **en tu computadora y con tu conexión**. Varios medios bloquean a los servidores en la nube, así que una página en internet no podría leerlos. Por eso:
+
+- no hay cuentas ni se piden datos personales;
+- no se envía nada a servidores del radar: tus noticias, marcas y preferencias se quedan en tu PC;
+- lo único que sale de tu computadora son las consultas a los canales públicos de los medios, como las haría tu navegador.
+
+## Aviso
+
+Las noticias, fotos y marcas pertenecen a cada medio. El radar solo muestra el titular, la bajada y la imagen que cada medio publica en sus canales públicos (RSS, sitemaps de noticias y páginas de últimas noticias), y siempre enlaza a la nota original, que es también lo que se comparte. No está afiliado a ninguno de esos medios. Si un medio no desea aparecer, puede pedirlo abriendo un _issue_ en este repositorio, y su fuente se desactivará en la siguiente versión.
+
+## Créditos
+
+Idea y desarrollo: **Jean Paul Luna Flores**. Hecho con **Claude Code · Claude Opus 5.5**.
+
+Todos los derechos reservados. Windows es una marca de Microsoft Corporation; Android es una marca de Google LLC.
