@@ -1,6 +1,8 @@
 # Radar de Noticias · Descargas
 
-Aquí se publican los instaladores de **Radar de Noticias**: reúne las noticias de los medios de Bolivia en un solo lugar y las ordena por cercanía. Primero va **Santa Cruz de la Sierra**, luego el área metropolitana, el departamento, el país y el mundo.
+Aquí se publican las descargas de **Radar de Noticias** para Windows y Android. La app reúne las noticias de los medios de Bolivia en un solo lugar y las ordena por cercanía. Primero va **Santa Cruz de la Sierra**, luego el área metropolitana, el departamento, el país y el mundo.
+
+**Página de la app: [radardenoticias.onrender.com](https://radardenoticias.onrender.com)**
 
 Este repositorio solo contiene las descargas, que están en [Releases](https://github.com/Max-Power-7/radar-noticias-descargas/releases). El código se mantiene en otro repositorio.
 
@@ -9,7 +11,7 @@ Este repositorio solo contiene las descargas, que están en [Releases](https://g
 | App | Archivo | Para | Estado |
 | --- | --- | --- | --- |
 | **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.3.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.3.0) |
-| **Android** | `RadarNoticias-<versión>.apk` | Celulares con Android. | En desarrollo |
+| **Android** | `RadarNoticias-<versión>.apk` | Celulares con **Android 7 o superior** (41 MB). No necesita la PC. | [Descargar la versión 1.0.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.0.0) |
 
 Cada app tiene sus propias versiones. Las etiquetas de la app de escritorio empiezan con `escritorio-v` y las de Android con `android-v`. La tabla de arriba siempre apunta a la última versión de cada una.
 
@@ -20,7 +22,7 @@ Cada app tiene sus propias versiones. Las etiquetas de la app de escritorio empi
 - **«La edición»:** todas las noticias por secciones, como un diario impreso. Tiene búsqueda por titular o contenido, filtros por fecha, cercanía, tema, medio y departamento, varios órdenes y páginas.
 - **«El patio»:** un repartidor en bicicleta lanza al césped las noticias nuevas de hoy. Recogerlas solo las marca como vistas. Tiene su propia radio lofi según la hora y sonidos de aves y grillos, que se pueden apagar.
 - **Compartir** por WhatsApp, Facebook, X, Telegram o correo, siempre con el enlace original del medio.
-- **Avisos de Windows** para lo que pasa en tu ciudad y para las alertas del departamento.
+- **Avisos** opcionales, en Windows o en el teléfono, para lo que pasa en tu ciudad y para las alertas del departamento.
 - Temas claro, atardecer y oscuro que cambian solos según la hora.
 
 Se inspira en los diarios impresos de siempre y en el canillita que dejaba el periódico en el patio de la casa.
@@ -39,15 +41,25 @@ Después:
 - Para actualizar, instala la versión nueva encima de la anterior: conserva tus noticias.
 - Para desinstalar: **Configuración › Aplicaciones › Aplicaciones instaladas › Radar de Noticias**.
 
+## Cómo instalar la app de Android
+
+1. Desde el teléfono, descarga `RadarNoticias-<versión>.apk` de la [versión de Android más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.0.0) y ábrelo.
+2. Android pedirá permiso para instalar apps desde el navegador, porque no viene de Google Play. Actívalo solo para esta vez.
+3. Abre la app: las primeras noticias aparecen en segundos y la primera búsqueda completa tarda alrededor de un minuto.
+
+Las versiones nuevas se instalan desde la propia app, en **Ajustes › Buscar actualizaciones**, y conservan tus noticias.
+
+## Comprobar el archivo
+
 En las notas de cada versión está la huella SHA-256 del archivo, para comprobar que no se modificó. En PowerShell se calcula con `Get-FileHash .\RadarNoticias-Instalador-<versión>.exe`.
 
-## Por qué funciona en tu PC
+## Por qué se instala
 
-El radar corre **en tu computadora y con tu conexión**. Varios medios bloquean a los servidores en la nube, así que una página en internet no podría leerlos. Por eso:
+El radar corre **en tu computadora o en tu teléfono, con tu conexión**. Varios medios bloquean a los servidores en la nube, así que una página en internet no podría leerlos. Por eso:
 
 - no hay cuentas ni se piden datos personales;
-- no se envía nada a servidores del radar: tus noticias, marcas y preferencias se quedan en tu PC;
-- lo único que sale de tu computadora son las consultas a los canales públicos de los medios, como las haría tu navegador.
+- no se envía nada a servidores del radar: tus noticias, marcas y preferencias se quedan en tu equipo;
+- lo que sale de tu equipo son las consultas a los canales públicos de los medios, como las haría tu navegador, y en Android también la consulta a este repositorio cuando buscas actualizaciones.
 
 ## Aviso
 
