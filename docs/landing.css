@@ -1,0 +1,606 @@
+/*
+ * Landing de Radar de Noticias: un diario impreso.
+ * Los colores, las letras y la escena del patio vienen de patio.css, que `npm run construir` recorta de
+ * ../public/estilos.css. Aquí solo va la diagramación de la página.
+ */
+
+@font-face {
+    font-family: "UnifrakturMaguntia";
+    src: url("/radar-noticias-descargas/fuentes/UnifrakturMaguntia.ttf");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Playfair Display";
+    src: url("/radar-noticias-descargas/fuentes/PlayfairDisplay.ttf");
+    font-weight: 400 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Archivo Narrow";
+    src: url("/radar-noticias-descargas/fuentes/ArchivoNarrow.ttf");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    background: var(--papel);
+    color-scheme: light;
+}
+html[data-tema="oscuro"] {
+    color-scheme: dark;
+}
+body {
+    margin: 0 auto;
+    max-width: 1180px;
+    padding: 0 clamp(16px, 4vw, 40px);
+    color: var(--tinta);
+    font: 18px/1.55 var(--letra-texto);
+}
+a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--nivel-nacional);
+    outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+    font-family: var(--letra-titular);
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 0;
+    text-wrap: balance;
+}
+h2 {
+    font-size: clamp(28px, 4vw, 42px);
+}
+p {
+    margin: 0;
+}
+[hidden] {
+    display: none !important;
+}
+.saltar {
+    position: absolute;
+    left: -999px;
+}
+.saltar:focus {
+    left: 12px;
+    top: 12px;
+    background: var(--papel-hoja);
+    padding: 8px 12px;
+    z-index: 9;
+}
+
+/* ───────── Mancheta ───────── */
+.mancheta {
+    padding-top: 14px;
+}
+.mancheta__datos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 16px;
+    flex-wrap: wrap;
+    font: 15px/1.3 var(--letra-rotulo);
+    color: var(--tinta-suave);
+}
+.mancheta__botones {
+    display: flex;
+    gap: 16px;
+}
+.mancheta__botones button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 6px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.mancheta__nombre {
+    font: 400 clamp(46px, 10.5vw, 124px) / 1.05 var(--letra-marca);
+    text-align: center;
+    padding: 6px 0 14px;
+    white-space: nowrap;
+}
+.mancheta__nombre a {
+    text-decoration: none;
+}
+.mancheta__menu {
+    display: flex;
+    justify-content: center;
+    gap: 4px clamp(16px, 4vw, 44px);
+    flex-wrap: wrap;
+    border-top: 5px double var(--regla);
+    border-bottom: 1px solid var(--regla);
+    padding: 6px 0;
+    font: 17px var(--letra-rotulo);
+}
+.mancheta__menu a {
+    text-decoration: none;
+    padding: 5px 0;
+}
+.mancheta__menu a:hover {
+    text-decoration: underline;
+}
+
+/* ───────── Portada ───────── */
+.portada {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 34px clamp(24px, 4vw, 56px);
+    align-items: end;
+    padding: clamp(24px, 4vw, 44px) 0 clamp(22px, 3vw, 32px);
+}
+.portada h1 {
+    font-size: clamp(44px, 7.6vw, 92px);
+    font-weight: 900;
+    line-height: 0.98;
+}
+.portada__nota {
+    margin-top: 10px;
+    color: var(--tinta-suave);
+}
+.portada__botones {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.descarga {
+    display: grid;
+    gap: 2px;
+    padding: 13px 22px;
+    border: 2px solid var(--regla);
+    text-decoration: none;
+    background: var(--papel-hoja);
+    font-family: var(--letra-rotulo);
+    transition: transform 0.15s;
+}
+.descarga strong {
+    font-size: 21px;
+}
+.descarga span {
+    font-size: 15px;
+    color: var(--tinta-suave);
+}
+.descarga:hover {
+    transform: translateY(-2px);
+}
+/* El botón del equipo desde el que se visita la página va primero y entintado (landing.js). */
+.descarga.principal,
+.aviso .descarga {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--papel);
+}
+.descarga.principal {
+    order: -1;
+}
+.descarga.principal span,
+.aviso .descarga span {
+    color: inherit;
+    opacity: 0.82;
+}
+
+/* ───────── El patio ───────── */
+.bloque {
+    padding: clamp(36px, 6vw, 68px) 0 0;
+    scroll-margin-top: 12px;
+}
+#patio {
+    padding-top: 0;
+}
+.patio {
+    /* La proporción del dibujo: más ancha cortaría los periódicos de adelante. En el celular recorta los costados. */
+    height: auto;
+    aspect-ratio: 1200 / 620;
+    min-height: 400px;
+    max-width: calc(100% + 2 * clamp(16px, 4vw, 40px));
+    margin: 0 calc(-1 * clamp(16px, 4vw, 40px));
+    border-width: 1px 0;
+    box-shadow: none;
+}
+.patio__rotulos {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    gap: 8px;
+}
+.patio__ayuda,
+.patio__llamar {
+    font: 16px var(--letra-rotulo);
+    color: var(--tinta);
+    background: var(--papel-hoja);
+    border: 1px solid var(--regla);
+    padding: 7px 12px;
+}
+.patio__ayuda {
+    pointer-events: none;
+}
+.patio__llamar {
+    cursor: pointer;
+}
+.patio__llamar:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.pie-patio {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 14px clamp(24px, 4vw, 56px);
+    padding-top: 24px;
+}
+
+/* ───────── Cercanía ───────── */
+.cercania__intro {
+    max-width: 62ch;
+    margin: 12px 0 24px;
+}
+.nivel--ciudad {
+    --color: var(--nivel-ciudad);
+}
+.nivel--metropolitana {
+    --color: var(--nivel-metropolitana);
+}
+.nivel--departamento {
+    --color: var(--nivel-departamento);
+}
+.nivel--nacional {
+    --color: var(--nivel-nacional);
+}
+.nivel--internacional {
+    --color: var(--nivel-internacional);
+}
+.niveles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--regla);
+}
+/* Cada escalón es más chico que el anterior: el tamaño del titular también dice qué va primero. */
+.nivel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2px 24px;
+    align-items: baseline;
+    border-bottom: 1px solid var(--linea);
+    padding: 10px 0 10px 26px;
+    position: relative;
+}
+.nivel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 11px;
+    background: var(--color);
+}
+.nivel strong {
+    font-family: var(--letra-titular);
+    font-weight: 800;
+    line-height: 1.1;
+    font-size: 24px;
+}
+.niveles .nivel--ciudad strong {
+    font-size: clamp(38px, 6vw, 64px);
+}
+.niveles .nivel--metropolitana strong {
+    font-size: clamp(31px, 4.6vw, 48px);
+}
+.niveles .nivel--departamento strong {
+    font-size: clamp(27px, 3.6vw, 37px);
+}
+.niveles .nivel--nacional strong {
+    font-size: clamp(24px, 2.8vw, 29px);
+}
+.nivel span {
+    color: var(--tinta-suave);
+}
+
+/* ───────── La edición ───────── */
+.edicion {
+    display: grid;
+    grid-template-columns: 1.4fr minmax(300px, 1fr);
+    gap: 32px clamp(28px, 6vw, 80px);
+    align-items: start;
+}
+.edicion dl {
+    margin: 22px 0 0;
+}
+.edicion dt {
+    font: 700 21px/1.25 var(--letra-titular);
+    border-top: 1px solid var(--linea);
+    padding-top: 13px;
+}
+.edicion dd {
+    margin: 3px 0 15px;
+    max-width: 58ch;
+    color: var(--tinta-suave);
+}
+code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.88em;
+    white-space: nowrap;
+}
+.telefono {
+    margin: 0;
+}
+.telefono__pantalla {
+    background: var(--papel);
+    border: 9px solid #22201d;
+    border-radius: 34px;
+    padding: 20px 16px 10px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+[data-tema="oscuro"] .telefono__pantalla {
+    border-color: #4a4640;
+}
+.telefono__marca {
+    font: 400 clamp(29px, 8.4vw, 37px) / 1.1 var(--letra-marca);
+    text-align: center;
+    white-space: nowrap;
+}
+.telefono__linea {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 4px double var(--regla);
+    border-bottom: 1px solid var(--regla);
+    margin-top: 6px;
+    padding: 4px 0;
+    font: 13px var(--letra-rotulo);
+    color: var(--tinta-suave);
+}
+.telefono__linea b {
+    color: var(--nivel-ciudad);
+}
+.telefono__chips {
+    display: flex;
+    gap: 6px;
+    margin: 10px 0 2px;
+    font: 14px var(--letra-rotulo);
+    white-space: nowrap;
+}
+.telefono__chips span {
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    padding: 4px 10px;
+    background: var(--papel-hoja);
+}
+.nota {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--linea);
+    font: 14px/1.35 var(--letra-rotulo);
+}
+.nota:last-child {
+    border-bottom: 0;
+}
+.nota small {
+    color: var(--color);
+    font-weight: 700;
+    font-size: 14px;
+}
+.nota h3 {
+    font-size: 18px;
+    line-height: 1.2;
+    margin: 2px 0 3px;
+}
+.nota p {
+    color: var(--tinta-suave);
+}
+.nota i {
+    font-style: normal;
+    color: var(--tinta-tenue);
+}
+.telefono figcaption {
+    text-align: center;
+    font: 15px var(--letra-rotulo);
+    color: var(--tinta-suave);
+    margin-top: 10px;
+}
+
+/* ───────── Medios ───────── */
+.medios__lista {
+    font: 600 clamp(20px, 2.5vw, 27px) / 1.5 var(--letra-titular);
+    border-block: 1px solid var(--regla);
+    margin: 18px 0 14px;
+    padding: 14px 0;
+}
+.medios__nota,
+.descargas__repo {
+    max-width: 70ch;
+    color: var(--tinta-suave);
+}
+
+/* ───────── Descargas ───────── */
+.clasificados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--regla);
+    margin: 18px 0;
+    background: var(--papel-hoja);
+}
+.aviso {
+    padding: clamp(18px, 3vw, 32px);
+    min-width: 0;
+}
+.aviso + .aviso {
+    border-left: 1px solid var(--regla);
+}
+.aviso h3 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+.aviso .descarga {
+    margin: 16px 0;
+}
+.aviso ol {
+    margin: 0;
+    padding-left: 22px;
+}
+.aviso li {
+    margin-bottom: 6px;
+}
+.aviso__pie {
+    margin: 12px 0;
+    color: var(--tinta-suave);
+}
+.huella {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-top: 6px;
+}
+
+/* ───────── Preguntas ───────── */
+.preguntas {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr;
+    gap: 16px clamp(24px, 4vw, 56px);
+}
+.preguntas details {
+    border-top: 1px solid var(--linea);
+    padding: 12px 0;
+}
+summary {
+    cursor: pointer;
+}
+.preguntas summary {
+    font: 700 20px/1.3 var(--letra-titular);
+}
+.preguntas details p {
+    padding: 8px 0 4px;
+    max-width: 64ch;
+    color: var(--tinta-suave);
+}
+
+/* ───────── Pie ───────── */
+.pie {
+    margin-top: clamp(40px, 7vw, 80px);
+    border-top: 5px double var(--regla);
+    padding: 18px 0 40px;
+    display: grid;
+    gap: 10px;
+    font-size: 16px;
+    color: var(--tinta-suave);
+}
+.pie p {
+    max-width: 82ch;
+}
+.pie__marca {
+    font: 400 32px var(--letra-marca);
+    color: var(--tinta);
+}
+
+/* ───────── Periódico desplegado ───────── */
+.hoja {
+    color: var(--tinta);
+    background: var(--papel-hoja);
+    border: 1px solid var(--regla);
+    padding: 26px 28px 22px;
+    max-width: min(480px, calc(100vw - 32px));
+    box-shadow: var(--sombra);
+}
+.hoja[open] {
+    animation: desplegar 0.28s ease-out;
+}
+@keyframes desplegar {
+    from {
+        transform: rotate(-4deg) scaleY(0.15);
+        opacity: 0;
+    }
+}
+.hoja::backdrop {
+    background: rgba(20, 16, 10, 0.55);
+}
+.hoja__volanta {
+    font: 700 16px var(--letra-rotulo);
+    color: var(--color);
+    border-bottom: 4px double var(--regla);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+.hoja h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.hoja__cerrar {
+    margin-top: 18px;
+    font: 700 17px var(--letra-rotulo);
+    padding: 9px 18px;
+    color: var(--papel);
+    background: var(--tinta);
+    border: 0;
+    cursor: pointer;
+}
+
+.perdida {
+    text-align: center;
+    padding: 12vh 0;
+    display: grid;
+    gap: 18px;
+}
+.perdida h1 {
+    font-size: clamp(30px, 5vw, 52px);
+}
+
+@media (max-width: 800px) {
+    body {
+        font-size: 17px;
+    }
+    .mancheta__ciudad {
+        display: none;
+    }
+    .portada,
+    .pie-patio,
+    .edicion,
+    .preguntas,
+    .clasificados {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .portada__botones .descarga {
+        flex: 1 1 100%;
+    }
+    .nivel {
+        grid-template-columns: 1fr;
+    }
+    .aviso + .aviso {
+        border-left: 0;
+        border-top: 1px solid var(--regla);
+    }
+    .telefono {
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Sin JavaScript no hay escena que mostrar (tema.js pone data-momento). */
+html:not([data-momento]) .patio {
+    display: none;
+}

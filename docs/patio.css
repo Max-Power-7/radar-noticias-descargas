@@ -1,0 +1,587 @@
+/* Generado por landing/scripts/construir.mjs desde public/. No editar aquí. */
+
+:root {
+    --papel: #f3eee2;
+    --papel-2: #ebe4d3;
+    --papel-hoja: #fbf8f0;
+    --tinta: #1c1a17;
+    --tinta-suave: #4a453d;
+    --tinta-tenue: #7a7366;
+    --regla: #2a2620;
+    --linea: #cfc6b2;
+    --sombra: 0 2px 0 rgba(0, 0, 0, 0.06), 0 10px 30px rgba(40, 30, 10, 0.12);
+
+    --nivel-ciudad: #c0392b;
+    --nivel-metropolitana: #c86f12;
+    --nivel-departamento: #237a46;
+    --nivel-nacional: #1f4e79;
+    --nivel-internacional: #6e6a63;
+    --alerta: #b71c1c;
+
+    /* Escena del patio (día) */
+    --cielo-1: #8ec9ee;
+    --cielo-2: #dff1fb;
+    --cesped-1: #7cb854;
+    --cesped-2: #4f8f34;
+    --astro: #ffd54a;
+    --silueta: #b9c9d4;
+    --pared-a: #f2dfbf;
+    --pared-b: #f6cfa8;
+    --pared-c: #d9e6ec;
+    --teja: #b5532f;
+    --ventana: #6f8fa3;
+    --calle: #5d5f63;
+    --vereda: #c9c2b4;
+    --madera: #9a6b3f;
+    --tronco: #8aa274;
+    --flor: #f48fb8;
+
+    --letra-marca: "UnifrakturMaguntia", "Old English Text MT", "Playfair Display", Georgia, serif;
+    --letra-titular: "Playfair Display", Georgia, "Times New Roman", serif;
+    --letra-texto: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --letra-rotulo: "Archivo Narrow", "Arial Narrow", "Segoe UI", sans-serif;
+
+    color-scheme: light;
+}
+
+[data-tema="oscuro"] {
+    --papel: #191816;
+    --papel-2: #22201d;
+    --papel-hoja: #24221e;
+    --tinta: #ece6d8;
+    --tinta-suave: #c9c1b0;
+    --tinta-tenue: #9a9282;
+    --regla: #d8d0bf;
+    --linea: #3b3832;
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+    --nivel-ciudad: #ef6a5b;
+    --nivel-metropolitana: #f0a04b;
+    --nivel-departamento: #5cc488;
+    --nivel-nacional: #7fb2e5;
+    --nivel-internacional: #a8a299;
+    --alerta: #ff6b6b;
+
+    --cielo-1: #0b1530;
+    --cielo-2: #26345e;
+    --cesped-1: #2f5a2a;
+    --cesped-2: #1b3a1a;
+    --astro: #f4f1de;
+    --silueta: #34405f;
+    --pared-a: #6d6350;
+    --pared-b: #6e5845;
+    --pared-c: #4d5a63;
+    --teja: #6b3622;
+    --ventana: #ffd77a;
+    --calle: #2c2d31;
+    --vereda: #57534b;
+    --madera: #5f4229;
+    --tronco: #55684a;
+    --flor: #b5658a;
+
+    color-scheme: dark;
+}
+
+/* Atardecer: papel tibio y cielo naranja y violeta (tema automático de 17:30 a 19:29). */
+[data-tema="atardecer"] {
+    --papel: #f3e3cf;
+    --papel-2: #ead3b8;
+    --papel-hoja: #faeedd;
+    --tinta: #2b1c15;
+    --tinta-suave: #5b4335;
+    --tinta-tenue: #8b6d58;
+    --regla: #3b2a1f;
+    --linea: #dbbf9f;
+    --sombra: 0 2px 0 rgba(80, 30, 0, 0.08), 0 10px 30px rgba(120, 50, 10, 0.18);
+
+    --nivel-ciudad: #b8321f;
+    --nivel-metropolitana: #b8620c;
+    --nivel-departamento: #24703f;
+    --nivel-nacional: #2b4f7a;
+    --nivel-internacional: #6f655b;
+
+    --cielo-1: #5b4a8c;
+    --cielo-2: #f7a35c;
+    --cesped-1: #86a046;
+    --cesped-2: #53702c;
+    --astro: #ff7b3a;
+    --silueta: #9a6f86;
+    --pared-a: #f0c9a0;
+    --pared-b: #f2b48a;
+    --pared-c: #d7b5ae;
+    --teja: #9c4428;
+    --ventana: #ffcf7a;
+    --calle: #574c55;
+    --vereda: #c9a98f;
+    --madera: #8a5a35;
+    --tronco: #87955f;
+    --flor: #f06b9d;
+
+    color-scheme: light;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.nivel-ciudad {
+    --color-nivel: var(--nivel-ciudad);
+}
+
+.nivel-metropolitana {
+    --color-nivel: var(--nivel-metropolitana);
+}
+
+.nivel-departamento {
+    --color-nivel: var(--nivel-departamento);
+}
+
+.nivel-nacional {
+    --color-nivel: var(--nivel-nacional);
+}
+
+.nivel-internacional {
+    --color-nivel: var(--nivel-internacional);
+}
+
+.patio {
+    position: relative;
+    height: clamp(380px, 50vw, 600px);
+    border: 1px solid var(--regla);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    background: var(--cielo-2);
+}
+
+.patio__escena {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.escena__estrellas circle {
+    fill: #fff;
+    opacity: 0;
+}
+[data-tema="oscuro"] .escena__estrellas circle {
+    animation: titilar 4s ease-in-out infinite;
+}
+@keyframes titilar {
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+    50% {
+        opacity: 0.95;
+    }
+}
+.escena__sol {
+    fill: var(--astro);
+}
+/* De noche, el sol se vuelve luna creciente con una máscara (sin disco oscuro encima del cielo). */
+[data-tema="oscuro"] .escena__sol {
+    mask: url(#m-luna);
+}
+.escena__nubes {
+    fill: #fff;
+    opacity: 0.85;
+}
+[data-tema="oscuro"] .escena__nubes {
+    opacity: 0.12;
+}
+.nube {
+    animation: nube 70s linear infinite alternate;
+}
+.nube--lenta {
+    animation-duration: 110s;
+}
+@keyframes nube {
+    to {
+        transform: translateX(260px);
+    }
+}
+.escena__silueta {
+    fill: var(--silueta);
+}
+.pared--a {
+    fill: var(--pared-a);
+}
+.pared--b {
+    fill: var(--pared-b);
+}
+.pared--c {
+    fill: var(--pared-c);
+}
+.teja {
+    fill: var(--teja);
+}
+.ventana {
+    fill: var(--ventana);
+    stroke: var(--madera);
+    stroke-width: 3;
+}
+[data-tema="oscuro"] .ventana {
+    filter: drop-shadow(0 0 8px rgba(255, 215, 122, 0.7));
+}
+.puerta {
+    fill: var(--madera);
+}
+.galeria,
+.horcon {
+    stroke: var(--madera);
+    stroke-width: 6;
+}
+.tronco {
+    fill: var(--tronco);
+}
+.tronco__espinas {
+    stroke: #5d7050;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+.rama {
+    stroke: var(--tronco);
+    stroke-width: 7;
+    stroke-linecap: round;
+    fill: none;
+}
+.flores {
+    opacity: 0.95;
+}
+[data-tema="oscuro"] .flores {
+    opacity: 0.55;
+}
+.escena__farol .poste {
+    stroke: #3a3a3a;
+    stroke-width: 5;
+}
+.escena__farol .lampara {
+    fill: #444;
+}
+.escena__farol .luz {
+    opacity: 0;
+}
+[data-tema="oscuro"] .escena__farol .luz {
+    opacity: 1;
+}
+.vereda {
+    fill: var(--vereda);
+}
+.calle {
+    fill: var(--calle);
+}
+.calle__linea {
+    stroke: #e9e2c8;
+    stroke-width: 3;
+    stroke-dasharray: 28 22;
+    opacity: 0.7;
+}
+.escena__cerca {
+    fill: #f1ead9;
+    stroke: var(--madera);
+    stroke-width: 2;
+}
+[data-tema="oscuro"] .escena__cerca {
+    fill: #8b826f;
+}
+.travesano {
+    fill: #e5dcc6;
+}
+[data-tema="oscuro"] .travesano {
+    fill: #7a725f;
+}
+.escena__matas {
+    stroke: var(--cesped-2);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    fill: none;
+    opacity: 0.8;
+}
+.escena__buzon .poste {
+    fill: var(--madera);
+}
+.buzon {
+    fill: #2f5d8a;
+    stroke: #1d3c5a;
+    stroke-width: 2;
+}
+.bandera {
+    fill: var(--nivel-ciudad);
+    transform-origin: 46px 22px;
+    transform: rotate(90deg);
+    transition: transform 0.4s;
+}
+.bandera.arriba {
+    transform: rotate(0deg);
+}
+.buzon__numero {
+    fill: #fff;
+    font-family: var(--letra-rotulo);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Repartidor */
+.repartidor .rueda circle {
+    fill: none;
+    stroke: #222;
+    stroke-width: 5;
+}
+.repartidor .rueda path {
+    stroke: #777;
+    stroke-width: 1.5;
+}
+.repartidor.pedalea .rueda {
+    animation: girar 0.5s linear infinite;
+}
+.repartidor .cuadro {
+    fill: none;
+    stroke: var(--nivel-ciudad);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.repartidor .canasta {
+    fill: #c79a5a;
+    stroke: #7a5a2c;
+    stroke-width: 2;
+}
+.repartidor .canasta__diarios {
+    fill: #f6f1e4;
+    stroke: #8b8577;
+    stroke-width: 1.5;
+}
+.repartidor .pierna {
+    fill: none;
+    stroke: #2d3e63;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-origin: -14px 262px;
+}
+.repartidor.pedalea .pierna--a {
+    animation: pedal 0.5s ease-in-out infinite alternate;
+}
+.repartidor.pedalea .pierna--b {
+    animation: pedal 0.5s ease-in-out infinite alternate-reverse;
+}
+@keyframes pedal {
+    from {
+        transform: rotate(-12deg);
+    }
+    to {
+        transform: rotate(14deg);
+    }
+}
+.repartidor .cuerpo {
+    fill: #f2b233;
+}
+.repartidor .bolso {
+    fill: #8a5a2b;
+}
+.repartidor .bolso__correa {
+    stroke: #6b431e;
+    stroke-width: 3;
+}
+.repartidor .brazo path {
+    fill: none;
+    stroke: #c98d5e;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.repartidor .brazo {
+    transform-origin: 0 224px;
+}
+.repartidor .brazo.lanza {
+    animation: lanzar 0.35s ease-out;
+}
+@keyframes lanzar {
+    40% {
+        transform: rotate(-70deg);
+    }
+}
+.repartidor .cara {
+    fill: #d9a275;
+}
+.repartidor .gorra {
+    fill: var(--nivel-ciudad);
+}
+.repartidor .ojo {
+    fill: #222;
+}
+
+/* Periódicos enrollados */
+.periodico-rollo {
+    cursor: pointer;
+    outline: none;
+}
+.periodico-rollo__cuerpo {
+    transition: transform 0.15s;
+}
+.periodico-rollo .sombra {
+    fill: rgba(0, 0, 0, 0.22);
+}
+.periodico-rollo.en-vuelo .sombra {
+    opacity: 0;
+}
+.periodico-rollo .papel {
+    fill: #f7f2e4;
+    stroke: #8e8676;
+    stroke-width: 1.5;
+}
+.periodico-rollo .papel-borde {
+    fill: #ebe3cf;
+    stroke: #8e8676;
+    stroke-width: 1.5;
+}
+.periodico-rollo .espiral {
+    fill: none;
+    stroke: #8e8676;
+    stroke-width: 1.2;
+}
+.periodico-rollo .renglones {
+    stroke: #b4ab98;
+    stroke-width: 2;
+}
+.periodico-rollo .cinta {
+    fill: var(--color-nivel);
+}
+.marca-alerta circle {
+    fill: var(--alerta);
+    stroke: #fff;
+    stroke-width: 2;
+}
+.marca-alerta text {
+    fill: #fff;
+    font: 700 13px var(--letra-rotulo);
+}
+.es-alerta .marca-alerta {
+    animation: latir 1.4s ease-in-out infinite;
+}
+@keyframes latir {
+    50% {
+        opacity: 0.55;
+    }
+}
+.periodico-rollo:hover .periodico-rollo__cuerpo,
+.periodico-rollo:focus-visible .periodico-rollo__cuerpo {
+    transform: translateY(-7px) scale(1.12);
+}
+.periodico-rollo:focus-visible .papel {
+    stroke: var(--nivel-nacional);
+    stroke-width: 3;
+}
+.periodico-rollo.cae .periodico-rollo__cuerpo {
+    animation: rebote 0.38s ease-out;
+}
+@keyframes rebote {
+    35% {
+        translate: 0 -12px;
+    }
+    70% {
+        translate: 0 2px;
+    }
+}
+.periodico-rollo.sale {
+    transition: opacity 0.4s;
+    opacity: 0;
+}
+.periodico-rollo.recogido .periodico-rollo__cuerpo {
+    animation: recoger 0.6s ease-in forwards;
+    animation-delay: var(--demora, 0ms);
+}
+@keyframes recoger {
+    to {
+        translate: -600px -60px;
+        scale: 0.2;
+        opacity: 0;
+    }
+}
+.polvo {
+    fill: rgba(140, 120, 80, 0.45);
+    animation: polvo 0.6s ease-out forwards;
+}
+@keyframes polvo {
+    to {
+        r: 16;
+        opacity: 0;
+    }
+}
+
+/* ───────── Atardecer y vida del patio ───────── */
+
+/* El sol baja y se agranda; las ventanas y el farol se encienden. */
+[data-tema="atardecer"] .escena__sol {
+    transform: translate(-40px, 96px) scale(1.25);
+    transform-origin: 1030px 92px;
+    filter: drop-shadow(0 0 24px rgba(255, 140, 60, 0.8));
+}
+[data-tema="atardecer"] .escena__nubes {
+    fill: #ffc9a8;
+    opacity: 0.75;
+}
+[data-tema="atardecer"] .ventana {
+    filter: drop-shadow(0 0 5px rgba(255, 207, 122, 0.6));
+}
+[data-tema="atardecer"] .escena__farol .luz {
+    opacity: 0.55;
+}
+.escena__sol {
+    transition:
+        transform 2s ease,
+        filter 2s ease;
+}
+
+/* Aves que cruzan el cielo de día y al atardecer (patio.js → volarAve). */
+.ave path {
+    fill: none;
+    stroke: #2c2a33;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+[data-tema="atardecer"] .ave path {
+    stroke: #3b2440;
+}
+.ave__alas {
+    animation: aletear 0.32s ease-in-out infinite alternate;
+    transform-origin: 12px 0;
+}
+@keyframes aletear {
+    to {
+        transform: scaleY(-0.6);
+    }
+}
+[data-tema="oscuro"] .ave {
+    display: none;
+}
+
+/* Luciérnagas: solo de noche, titilan sobre el césped y junto al toborochi. */
+.escena__luciernagas circle {
+    fill: #f6ff8a;
+    opacity: 0;
+    filter: drop-shadow(0 0 4px #f6ff8a);
+}
+[data-tema="oscuro"] .escena__luciernagas circle {
+    animation:
+        luciernaga 3.4s ease-in-out infinite,
+        deriva 7s ease-in-out infinite alternate;
+}
+@keyframes luciernaga {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    45%,
+    60% {
+        opacity: 0.95;
+    }
+}
+@keyframes deriva {
+    to {
+        translate: 14px -10px;
+    }
+}

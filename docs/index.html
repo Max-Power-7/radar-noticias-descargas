@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Radar de Noticias · Las noticias de Bolivia, lo de tu ciudad primero</title>
+        <meta name="description" content="Las noticias de 30 medios de Bolivia en un solo lugar, ordenadas por cercanía a Santa Cruz de la Sierra. Gratis, sin cuentas ni anuncios, para Android y Windows." />
+        <meta name="theme-color" content="#f3eee2" />
+        <link rel="canonical" href="https://max-power-7.github.io/radar-noticias-descargas/" />
+        <link rel="icon" href="/radar-noticias-descargas/imagenes/icono.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/radar-noticias-descargas/imagenes/icono-180.png" />
+
+        <!-- Vista previa al compartir (en el HTML inicial: los rastreadores no ejecutan JavaScript). -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Radar de Noticias" />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="og:title" content="Radar de Noticias: Lo de tu ciudad, primero." />
+        <meta property="og:description" content="Las noticias de 30 medios de Bolivia en un solo lugar, ordenadas por cercanía a Santa Cruz de la Sierra. Gratis, sin cuentas ni anuncios, para Android y Windows." />
+        <meta property="og:url" content="https://max-power-7.github.io/radar-noticias-descargas/" />
+        <meta property="og:image" content="https://max-power-7.github.io/radar-noticias-descargas/imagenes/og.jpg" />
+        <meta property="og:image:secure_url" content="https://max-power-7.github.io/radar-noticias-descargas/imagenes/og.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Un repartidor en bicicleta lanza periódicos a un patio con césped" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Radar de Noticias: Lo de tu ciudad, primero." />
+        <meta name="twitter:description" content="Las noticias de 30 medios de Bolivia en un solo lugar, ordenadas por cercanía a Santa Cruz de la Sierra. Gratis, sin cuentas ni anuncios, para Android y Windows." />
+        <meta name="twitter:image" content="https://max-power-7.github.io/radar-noticias-descargas/imagenes/og.jpg" />
+        <meta name="twitter:image:alt" content="Un repartidor en bicicleta lanza periódicos a un patio con césped" />
+
+        <link rel="preload" href="/radar-noticias-descargas/fuentes/UnifrakturMaguntia.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="preload" href="/radar-noticias-descargas/fuentes/PlayfairDisplay.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="stylesheet" href="/radar-noticias-descargas/patio.css?v=d0324999" />
+        <link rel="stylesheet" href="/radar-noticias-descargas/landing.css?v=d0324999" />
+        <!-- Fija el tema según la hora antes de pintar, para que no parpadee. -->
+        <script src="/radar-noticias-descargas/tema.js?v=d0324999"></script>
+        <script type="module" src="/radar-noticias-descargas/landing.js?v=d0324999"></script>
+    </head>
+    <body>
+        <a class="saltar" href="#contenido">Ir al contenido</a>
+
+        <header class="mancheta">
+            <div class="mancheta__datos">
+                <span id="fecha">Edición gratuita</span>
+                <span class="mancheta__ciudad">Santa Cruz de la Sierra, Bolivia</span>
+                <span class="mancheta__botones">
+                    <button type="button" id="boton-tema" hidden>Tema: según la hora</button>
+                    <button type="button" id="boton-sonido" hidden>Sonido: sí</button>
+                </span>
+            </div>
+            <p class="mancheta__nombre"><a href="/radar-noticias-descargas/">Radar de Noticias</a></p>
+            <nav class="mancheta__menu" aria-label="Secciones">
+                <a href="#patio">El patio</a>
+                <a href="#edicion">La edición</a>
+                <a href="#descargas">Descargas</a>
+                <a href="#preguntas">Preguntas</a>
+            </nav>
+        </header>
+
+        <main id="contenido">
+            <section class="portada">
+                <h1>Lo de tu ciudad, primero.</h1>
+                <div class="portada__texto">
+                    <p>
+                        Radar de Noticias lee <strong>30 medios de Bolivia</strong> y los junta en una
+                        sola portada. Arriba va lo de Santa Cruz de la Sierra; después el área metropolitana, el
+                        departamento, el país y el mundo.
+                    </p>
+                    <p class="portada__nota">Gratis, sin cuenta y sin anuncios.</p>
+                </div>
+                <div class="portada__botones">
+                    <a class="descarga" data-para="android" href="https://github.com/Max-Power-7/radar-noticias-descargas/releases/download/android-v1.0.0/RadarNoticias-1.0.0.apk">
+                        <strong>Descargar para Android</strong>
+                        <span>Versión 1.0.0 · APK de 41 MB</span>
+                    </a>
+                    <a class="descarga" data-para="windows" href="https://github.com/Max-Power-7/radar-noticias-descargas/releases/download/escritorio-v0.3.0/RadarNoticias-Instalador-0.3.0.exe">
+                        <strong>Descargar para Windows</strong>
+                        <span>Versión 0.3.0 · 1,9 MB</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="bloque" id="patio" aria-labelledby="titulo-patio">
+                <div class="patio" id="escena">
+                    <svg
+                        class="patio__escena"
+                        id="patio-escena"
+                        viewBox="0 0 1200 620"
+                        preserveAspectRatio="xMidYMid slice"
+                        role="group"
+                        aria-label="Patio de una casa donde un repartidor lanza periódicos"></svg>
+                    <div class="patio__rotulos">
+                        <p class="patio__ayuda" id="patio-ayuda" hidden>Toca un periódico</p>
+                        <button type="button" class="patio__llamar" id="boton-repartidor" hidden>
+                            Llamar al repartidor
+                        </button>
+                    </div>
+                </div>
+                <div class="pie-patio">
+                    <h2 id="titulo-patio">El canillita sigue pasando</h2>
+                    <p>
+                        En «El patio», las noticias nuevas del día llegan como antes: un repartidor en bicicleta las
+                        tira sobre el césped. El color de la cinta dice de dónde son, y recogerlas solo las marca como
+                        vistas. De fondo suena una radio lofi que cambia de día, al atardecer y de noche, y que se puede
+                        apagar.
+                    </p>
+                </div>
+            </section>
+
+            <section class="bloque cercania" aria-labelledby="titulo-cercania">
+                <h2 id="titulo-cercania">Primero, lo que pasa cerca</h2>
+                <p class="cercania__intro">
+                    El radar reconoce barrios, municipios y provincias en cada nota. Una noticia de tu ciudad le gana a
+                    una del exterior, salvo que ya sea vieja.
+                </p>
+                <ol class="niveles">
+                    <li class="nivel nivel--ciudad">
+                        <strong>Tu ciudad</strong><span>Plan 3000, Equipetrol, Villa Primero de Mayo, los anillos</span>
+                    </li>
+                    <li class="nivel nivel--metropolitana">
+                        <strong>Área metropolitana</strong><span>Warnes, Cotoca, La Guardia, El Torno, Porongo</span>
+                    </li>
+                    <li class="nivel nivel--departamento">
+                        <strong>Tu departamento</strong
+                        ><span
+                            >Municipios como Montero, Yapacaní o Camiri, y regiones como la Chiquitania, los Valles y el
+                            Chaco</span
+                        >
+                    </li>
+                    <li class="nivel nivel--nacional">
+                        <strong>Bolivia</strong><span>Los otros ocho departamentos y lo que decide el país</span>
+                    </li>
+                    <li class="nivel nivel--internacional">
+                        <strong>Mundo</strong><span>Al final, para cuando haya tiempo</span>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="bloque edicion" id="edicion" aria-labelledby="titulo-edicion">
+                <div class="edicion__texto">
+                    <h2 id="titulo-edicion">«La edición»: todo lo publicado, en un solo diario</h2>
+                    <dl>
+                        <dt>Una historia, una sola vez</dt>
+                        <dd>Si cinco medios cuentan lo mismo, ves una nota y los enlaces a los cinco.</dd>
+                        <dt>Buscar de verdad</dt>
+                        <dd>
+                            Por titular o contenido, con frases exactas y exclusiones: <code>"plan 3000" -fútbol</code>.
+                            Con filtros por fecha, tema, medio y departamento.
+                        </dd>
+                        <dt>Alertas a la vista</dt>
+                        <dd>Bloqueos, cortes de luz o agua, incendios y mal tiempo salen marcados.</dd>
+                        <dt>Siempre al medio original</dt>
+                        <dd>Abrir o compartir lleva a la página de quien escribió la nota, nunca a una copia.</dd>
+                        <dt>Avisos con medida</dt>
+                        <dd>Una notificación con lo nuevo de tu ciudad, solo si la activas.</dd>
+                    </dl>
+                </div>
+                <figure class="telefono">
+                    <div class="telefono__pantalla" aria-hidden="true">
+                        <p class="telefono__marca">Radar de Noticias</p>
+                        <p class="telefono__linea">
+                            <span>Santa Cruz de la Sierra · hace 4 min</span><b>Buscar ahora</b>
+                        </p>
+                        <p class="telefono__chips">
+                            <span>Portada</span><span>Tu ciudad · 7</span><span>Área metro</span>
+                        </p>
+                        <article class="nota nivel--ciudad">
+                            <small>Tu ciudad · Plan 3000</small>
+                            <h3>Vecinos estrenan una biblioteca en la rotonda del Plan 3000</h3>
+                            <p>Abre de lunes a sábado y presta libros a domicilio.</p>
+                            <i>Diario de ejemplo · hace 12 min</i>
+                        </article>
+                        <article class="nota nivel--metropolitana">
+                            <small>Área metropolitana · Warnes</small>
+                            <h3>Warnes prepara su feria de horneados</h3>
+                            <i>Radio de ejemplo · hace 40 min</i>
+                        </article>
+                        <article class="nota nivel--departamento">
+                            <small>Depto. Santa Cruz · Concepción</small>
+                            <h3>El festival barroco anuncia sus fechas en la Chiquitania</h3>
+                            <i>3 medios · hace 1 h</i>
+                        </article>
+                        <article class="nota nivel--nacional">
+                            <small>Bolivia</small>
+                            <h3>Pronostican lluvias en cinco departamentos</h3>
+                            <i>Agencia de ejemplo · hace 2 h</i>
+                        </article>
+                    </div>
+                    <figcaption>La edición en Android. Los titulares son de ejemplo.</figcaption>
+                </figure>
+            </section>
+
+            <section class="bloque medios" aria-labelledby="titulo-medios">
+                <h2 id="titulo-medios">Los 30 medios que lee</h2>
+                <p class="medios__lista">El Deber · Unitel · Red Uno · El Mundo · DTV · Asuntos Centrales · Eju! · Diez · La Razón · Los Tiempos · Opinión · Agencia de Noticias Fides · ABI · Brújula Digital · Visión 360 · Urgente.bo · ATB · Radio Panamericana · FM Bolivia · Oxígeno · El Alteño · Abya Yala TV · El País · El Periódico · Sol de Pando · Energy Press · Bolivia Emprende · Muy Waso · Bolivia Verifica · Chequea Bolivia</p>
+                <p class="medios__nota">
+                    Cada medio se puede apagar en la app. Radar de Noticias es independiente y no está afiliado a
+                    ninguno. Si representas a un medio y prefieres no aparecer,
+                    <a href="https://github.com/Max-Power-7/radar-noticias-descargas/issues">pídelo aquí</a> y se quita en la siguiente versión.
+                </p>
+            </section>
+
+            <section class="bloque" id="descargas" aria-labelledby="titulo-descargas">
+                <h2 id="titulo-descargas">Descargas</h2>
+                <div class="clasificados">
+                    <article class="aviso" data-para="android">
+                        <h3>Android</h3>
+                        <p>Busca las noticias desde el propio teléfono. No necesita la versión de PC.</p>
+                        <a class="descarga" href="https://github.com/Max-Power-7/radar-noticias-descargas/releases/download/android-v1.0.0/RadarNoticias-1.0.0.apk">
+                            <strong>Descargar el APK</strong
+                            ><span>1.0.0 · 41 MB · Android 7 o superior</span>
+                        </a>
+                        <ol>
+                            <li>Descarga el APK desde el teléfono y ábrelo.</li>
+                            <li>
+                                Android pedirá permiso para instalar desde el navegador. Actívalo solo para esta vez.
+                            </li>
+                            <li>
+                                Abre la app: las primeras noticias salen en segundos y la búsqueda completa tarda
+                                alrededor de un minuto.
+                            </li>
+                        </ol>
+                        <p class="aviso__pie">
+                            Las versiones nuevas se instalan desde Ajustes › Buscar actualizaciones.
+                        </p>
+                        <details>
+                            <summary>Comprobar el archivo (SHA-256)</summary>
+                            <code class="huella">8e9a6df34b4f912ea92c98a391827d867d55a0da0119c63e6f228f84b0959f45</code>
+                        </details>
+                    </article>
+                    <article class="aviso" data-para="windows">
+                        <h3>Windows</h3>
+                        <p>Se abre en tu navegador y ocupa 4 MB. Un panel lo enciende y lo apaga.</p>
+                        <a class="descarga" href="https://github.com/Max-Power-7/radar-noticias-descargas/releases/download/escritorio-v0.3.0/RadarNoticias-Instalador-0.3.0.exe">
+                            <strong>Descargar el instalador</strong
+                            ><span>0.3.0 · 1,9 MB · Windows 10 u 11 de 64 bits</span>
+                        </a>
+                        <ol>
+                            <li>Abre el instalador con doble clic. No pide permisos de administrador.</li>
+                            <li>
+                                Si sale «Windows protegió su PC», elige <b>Más información</b> y
+                                <b>Ejecutar de todas formas</b>: el instalador no lleva firma comercial.
+                            </li>
+                            <li>Pulsa Instalar. El radar se enciende y se abre solo.</li>
+                        </ol>
+                        <p class="aviso__pie">
+                            Para actualizar, instala la versión nueva encima: conserva tus noticias.
+                        </p>
+                        <details>
+                            <summary>Comprobar el archivo (SHA-256)</summary>
+                            <code class="huella">b4a71bc1be9330ce61754d42eaaed9d0b6b58009462625222cce1f992676d17d</code>
+                        </details>
+                    </article>
+                </div>
+                <p class="descargas__repo">
+                    Todas las versiones y sus notas están en el
+                    <a href="https://github.com/Max-Power-7/radar-noticias-descargas">repositorio público de descargas en GitHub</a>.
+                </p>
+            </section>
+
+            <section class="bloque preguntas" id="preguntas" aria-labelledby="titulo-preguntas">
+                <h2 id="titulo-preguntas">Preguntas</h2>
+                <div>
+                    <details>
+                        <summary>¿Por qué se instala y no es una página web?</summary>
+                        <p>
+                            Varios medios bloquean a los servidores en la nube. Desde tu conexión responden normalmente,
+                            como a cualquier lector. Por eso el radar trabaja en tu teléfono o en tu PC.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Qué datos míos recoge?</summary>
+                        <p>
+                            Ninguno. No hay cuentas ni servidores propios. Lo que lees, guardas o buscas queda en tu
+                            equipo y se borra al desinstalar. Solo salen las consultas a los medios y, en Android, la
+                            que pregunta a GitHub si hay una versión nueva.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo leer la nota completa en la app?</summary>
+                        <p>
+                            La app muestra el titular, la bajada y la foto que cada medio publica en sus canales. La
+                            nota completa se lee en el sitio del medio, que es quien hizo el trabajo.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Sirve si no vivo en Santa Cruz?</summary>
+                        <p>
+                            Sí, reúne medios de todo el país y puedes filtrar por departamento. Pero el orden por
+                            cercanía está hecho para Santa Cruz de la Sierra; elegir otra ciudad queda para más
+                            adelante.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Gasta muchos datos o batería?</summary>
+                        <p>
+                            Cada búsqueda baja unos pocos megas. En segundo plano busca una vez por hora, y puedes
+                            espaciarla o apagarla en Ajustes.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>¿Hay versión para iPhone?</summary>
+                        <p>Por ahora no.</p>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <footer class="pie">
+            <p class="pie__marca">Radar de Noticias</p>
+            <p>
+                Idea y desarrollo: <a href="https://portafolio-jean-paul.onrender.com/" rel="author"><strong>Jean Paul Luna Flores</strong></a
+                >. Hecho con Claude Code · Claude Opus 5.5. Ilustraciones y sonidos generados por código. Letras UnifrakturMaguntia, Playfair
+                Display y Archivo Narrow, con licencia OFL.
+            </p>
+            <p>
+                Las noticias, fotos y marcas pertenecen a cada medio. Android es una marca de Google LLC y Windows, de
+                Microsoft Corporation. Esta página no usa cookies ni rastreadores.
+            </p>
+        </footer>
+
+        <!-- Periódico desplegado: lo que cuenta cada periódico del patio. -->
+        <dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo">
+            <p class="hoja__volanta" id="hoja-volanta"></p>
+            <h2 id="hoja-titulo"></h2>
+            <p id="hoja-texto"></p>
+            <form method="dialog"><button class="hoja__cerrar">Doblar y seguir</button></form>
+        </dialog>
+    </body>
+</html>
