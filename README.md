@@ -10,7 +10,7 @@ Este repositorio solo contiene las descargas, que están en [Releases](https://g
 
 | App | Archivo | Para | Estado |
 | --- | --- | --- | --- |
-| **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.4.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.4.0) |
+| **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.4.1](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.4.1) |
 | **Android** | `RadarNoticias-<versión>.apk` | Celulares con **Android 7 o superior** (41 MB). No necesita la PC. | [Descargar la versión 1.1.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.1.0) |
 
 Cada app tiene sus propias versiones. Las etiquetas de la app de escritorio empiezan con `escritorio-v` y las de Android con `android-v`. La tabla de arriba siempre apunta a la última versión de cada una.
@@ -29,7 +29,7 @@ Se inspira en los diarios impresos de siempre y en el canillita que dejaba el pe
 
 ## Cómo instalar la app de escritorio
 
-1. Descarga `RadarNoticias-Instalador-<versión>.exe` de la [versión de escritorio más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.4.0).
+1. Descarga `RadarNoticias-Instalador-<versión>.exe` de la [versión de escritorio más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.4.1).
 2. Ábrelo con doble clic. Windows puede mostrar «Windows protegió su PC» porque el instalador no tiene una firma comercial. Elige **Más información → Ejecutar de todas formas**.
 3. Marca si quieres que el radar se encienda al iniciar Windows y pulsa **Instalar**. No pide permisos de administrador.
 4. El radar se enciende y se abre en tu navegador (`http://localhost:4700`).
