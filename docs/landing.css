@@ -317,15 +317,18 @@ p {
     gap: 32px clamp(28px, 6vw, 80px);
     align-items: start;
 }
-.edicion dl {
+.edicion dl,
+.rutas dl {
     margin: 22px 0 0;
 }
-.edicion dt {
+.edicion dt,
+.rutas dt {
     font: 700 21px/1.25 var(--letra-titular);
     border-top: 1px solid var(--linea);
     padding-top: 13px;
 }
-.edicion dd {
+.edicion dd,
+.rutas dd {
     margin: 3px 0 15px;
     max-width: 58ch;
     color: var(--tinta-suave);
