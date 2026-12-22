@@ -10,8 +10,8 @@ Este repositorio solo contiene las descargas, que están en [Releases](https://g
 
 | App | Archivo | Para | Estado |
 | --- | --- | --- | --- |
-| **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.5.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.5.0) |
-| **Android** | `RadarNoticias-<versión>.apk` | Celulares con **Android 7 o superior** (42 MB). No necesita la PC. | [Descargar la versión 1.2.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.2.0) |
+| **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.6.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.6.0) |
+| **Android** | `RadarNoticias-<versión>.apk` | Celulares con **Android 7 o superior** (42 MB). No necesita la PC. | [Descargar la versión 1.3.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.3.0) |
 
 Cada app tiene sus propias versiones. Las etiquetas de la app de escritorio empiezan con `escritorio-v` y las de Android con `android-v`. La tabla de arriba siempre apunta a la última versión de cada una.
 
@@ -31,7 +31,7 @@ Se inspira en los diarios impresos de siempre y en el canillita que dejaba el pe
 
 ## Cómo instalar la app de escritorio
 
-1. Descarga `RadarNoticias-Instalador-<versión>.exe` de la [versión de escritorio más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.5.0).
+1. Descarga `RadarNoticias-Instalador-<versión>.exe` de la [versión de escritorio más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.6.0).
 2. Ábrelo con doble clic. Windows puede mostrar «Windows protegió su PC» porque el instalador no tiene una firma comercial. Elige **Más información → Ejecutar de todas formas**.
 3. Marca si quieres que el radar se encienda al iniciar Windows y pulsa **Instalar**. No pide permisos de administrador.
 4. El radar se enciende y se abre en tu navegador (`http://localhost:4700`).
@@ -40,16 +40,16 @@ Después:
 
 - El acceso **«Radar de Noticias»** del escritorio abre un panel con un **interruptor** para encenderlo y apagarlo. Apagado, no busca noticias; las que ya juntó siguen guardadas.
 - Con el radar encendido, cerrar el panel lo deja junto al reloj de Windows.
-- Para actualizar, instala la versión nueva encima de la anterior: conserva tus noticias.
+- El radar te avisa cuando hay una versión nueva y se actualiza con el botón **Actualizar ahora** (desde la 0.6.0). Si tienes una anterior, instala esta encima. Conserva tus noticias.
 - Para desinstalar: **Configuración › Aplicaciones › Aplicaciones instaladas › Radar de Noticias**.
 
 ## Cómo instalar la app de Android
 
-1. Desde el teléfono, descarga `RadarNoticias-<versión>.apk` de la [versión de Android más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.2.0) y ábrelo.
+1. Desde el teléfono, descarga `RadarNoticias-<versión>.apk` de la [versión de Android más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.3.0) y ábrelo.
 2. Android pedirá permiso para instalar apps desde el navegador, porque no viene de Google Play. Actívalo solo para esta vez.
 3. Abre la app y elige si quieres usar tu ubicación o tu ciudad de la lista. Las primeras noticias aparecen en segundos y la primera búsqueda completa tarda alrededor de un minuto.
 
-Las versiones nuevas se instalan desde la propia app, en **Ajustes › Buscar actualizaciones**, y conservan tus noticias.
+La app te avisa cuando hay una versión nueva y la descarga ahí mismo (también desde **Ajustes › Buscar actualizaciones**). Conserva tus noticias.
 
 ## Comprobar el archivo
 
@@ -62,7 +62,7 @@ El radar corre **en tu computadora o en tu teléfono, con tu conexión**. Varios
 - no hay cuentas ni se piden datos personales;
 - no se envía nada a servidores del radar: tus noticias, marcas y preferencias se quedan en tu equipo;
 - tu ubicación es opcional y solo sirve para reconocer tu municipio: el cálculo se hace en tu equipo y las coordenadas no se guardan ni se envían al radar;
-- lo que sale de tu equipo son las consultas a los canales públicos de los medios, como las haría tu navegador, y en Android también la consulta a este repositorio cuando buscas actualizaciones.
+- lo que sale de tu equipo son las consultas a los canales públicos de los medios, como las haría tu navegador, y la consulta a este repositorio para saber si hay una versión nueva.
 
 ## Aviso
 
@@ -70,6 +70,6 @@ Las noticias, fotos y marcas pertenecen a cada medio. El radar solo muestra el t
 
 ## Créditos
 
-Idea y desarrollo: [**Jean Paul Luna Flores**](https://portafolio-jean-paul.onrender.com/). Hecho con **Claude Code · Claude Opus 5.5**. Municipios y coordenadas: [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)) y [Wikidata](https://www.wikidata.org/) (CC0).
+Idea y desarrollo: [**Jean Paul Luna Flores**](https://portafolio-jean-paul.onrender.com/). Hecho con **Claude Code · Claude Opus 5.5 y 5.6**. Municipios y coordenadas: [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)) y [Wikidata](https://www.wikidata.org/) (CC0).
 
 Todos los derechos reservados. Windows es una marca de Microsoft Corporation; Android es una marca de Google LLC.
