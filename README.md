@@ -10,26 +10,28 @@ Este repositorio solo contiene las descargas, que están en [Releases](https://g
 
 | App | Archivo | Para | Estado |
 | --- | --- | --- | --- |
-| **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.4.1](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.4.1) |
-| **Android** | `RadarNoticias-<versión>.apk` | Celulares con **Android 7 o superior** (41 MB). No necesita la PC. | [Descargar la versión 1.1.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.1.0) |
+| **Escritorio** | `RadarNoticias-Instalador-<versión>.exe` | PC con **Windows 10 u 11 de 64 bits** (unos 2 MB; instalado ocupa 4 MB). | [Descargar la versión 0.5.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.5.0) |
+| **Android** | `RadarNoticias-<versión>.apk` | Celulares con **Android 7 o superior** (42 MB). No necesita la PC. | [Descargar la versión 1.2.0](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.2.0) |
 
 Cada app tiene sus propias versiones. Las etiquetas de la app de escritorio empiezan con `escritorio-v` y las de Android con `android-v`. La tabla de arriba siempre apunta a la última versión de cada una.
 
 ## Qué hace
 
-- **Una sola portada para todos los medios:** El Deber, Unitel, Red Uno, El Mundo, Eju!, La Razón, Los Tiempos, ABI y una treintena más.
+- **Una sola portada para todos los medios:** 114 medios de los 9 departamentos: diarios como El Deber, La Razón, Los Tiempos u Opinión, canales como Unitel, Red Uno o ATB, radios, agencias y portales digitales, también de municipios como Montero, El Alto, Punata o Yacuiba.
 - **Ordena por cercanía:** lo de tu ciudad primero, y si viajas se adapta. Muestra la zona o el municipio de cada noticia. También marca el tema y las alertas (cortes, bloqueos, incendios, clima…). Si varios medios publican la misma historia, la une en una sola.
 - **«La edición»:** todas las noticias por secciones, como un diario impreso. Tiene búsqueda por titular o contenido, filtros por fecha, cercanía, tema, medio y departamento, varios órdenes y páginas.
-- **«El patio»:** un repartidor en bicicleta lanza al césped las noticias nuevas de hoy. Recogerlas solo las marca como vistas. Tiene su propia radio lofi según la hora y sonidos de aves y grillos, que se pueden apagar.
+- **«El patio»:** un repartidor en bicicleta lanza al césped las noticias nuevas de hoy. Recogerlas solo las marca como vistas. Tiene sonidos de aves y grillos y una radio lofi según la hora, que en Android suena en toda la app. Todo se puede apagar.
+- **«Rutas»:** bloqueos, derrumbes, crecidas y cierres en las carreteras, leídos de las noticias, en un mapa con su estado (activo, sin confirmar, riesgo o levantado), la hora del último dato y cuántos medios los reportan. En **«Mi ruta»** guardas viajes como Montero → Santa Cruz de la Sierra y el radar avisa solo si algo los afecta. Enlaza el [mapa oficial de la ABC](https://transitabilidad.abc.gob.bo/) para confirmar antes de viajar: el radar nunca dice que una ruta está libre, solo que no hay reportes.
+- **Noticias ocultas:** las que ocultas van a su propia sección, donde puedes verlas y volver a mostrarlas.
 - **Compartir** por WhatsApp, Facebook, X, Telegram o correo, siempre con el enlace original del medio.
-- **Avisos** opcionales, en Windows o en el teléfono, para lo que pasa en tu ciudad y para las alertas del departamento.
+- **Avisos** opcionales, en Windows o en el teléfono, para lo que pasa en tu ciudad, las alertas del departamento y tus rutas guardadas.
 - Temas claro, atardecer y oscuro que cambian solos según la hora.
 
 Se inspira en los diarios impresos de siempre y en el canillita que dejaba el periódico en el patio de la casa.
 
 ## Cómo instalar la app de escritorio
 
-1. Descarga `RadarNoticias-Instalador-<versión>.exe` de la [versión de escritorio más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.4.1).
+1. Descarga `RadarNoticias-Instalador-<versión>.exe` de la [versión de escritorio más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/escritorio-v0.5.0).
 2. Ábrelo con doble clic. Windows puede mostrar «Windows protegió su PC» porque el instalador no tiene una firma comercial. Elige **Más información → Ejecutar de todas formas**.
 3. Marca si quieres que el radar se encienda al iniciar Windows y pulsa **Instalar**. No pide permisos de administrador.
 4. El radar se enciende y se abre en tu navegador (`http://localhost:4700`).
@@ -43,7 +45,7 @@ Después:
 
 ## Cómo instalar la app de Android
 
-1. Desde el teléfono, descarga `RadarNoticias-<versión>.apk` de la [versión de Android más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.1.0) y ábrelo.
+1. Desde el teléfono, descarga `RadarNoticias-<versión>.apk` de la [versión de Android más reciente](https://github.com/Max-Power-7/radar-noticias-descargas/releases/tag/android-v1.2.0) y ábrelo.
 2. Android pedirá permiso para instalar apps desde el navegador, porque no viene de Google Play. Actívalo solo para esta vez.
 3. Abre la app y elige si quieres usar tu ubicación o tu ciudad de la lista. Las primeras noticias aparecen en segundos y la primera búsqueda completa tarda alrededor de un minuto.
 
