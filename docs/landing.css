@@ -591,6 +591,477 @@ summary {
         margin: 0 auto;
     }
 }
+/* ───────── Movimiento del diario (vida.js pone la clase `viva`) ───────── */
+
+.viva body {
+    position: relative;
+    overflow-x: clip;
+}
+.viva main {
+    position: relative;
+}
+
+/* Titular con tipos móviles: cada letra cae en su lugar y queda entintada. */
+.palabra {
+    white-space: nowrap;
+}
+.tipo {
+    display: inline-block;
+    animation: componer 0.55s calc(0.25s + var(--n) * 38ms) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes componer {
+    from {
+        opacity: 0;
+        color: var(--nivel-ciudad);
+        transform: translateY(-0.9em) rotate(var(--giro)) scale(1.5);
+    }
+    60% {
+        opacity: 1;
+        color: var(--nivel-ciudad);
+    }
+}
+/* El nombre del diario sale de la prensa. */
+.viva .mancheta__nombre a {
+    display: inline-block;
+    animation: prensar 1.1s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+}
+@keyframes prensar {
+    from {
+        clip-path: inset(0 100% 0 0);
+        transform: skewX(-9deg);
+        color: var(--nivel-ciudad);
+    }
+    to {
+        clip-path: inset(0 -2% 0 -2%);
+    }
+}
+
+/* Reparto: el canillita cruza y la sección se despliega como un diario doblado. */
+.franja {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    height: 96px;
+    margin-top: -18px;
+    overflow-x: clip;
+    pointer-events: none;
+}
+.franja::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 5px;
+    border-bottom: 2px dashed var(--linea);
+}
+.franja--ventana {
+    position: fixed;
+    bottom: 0;
+}
+.canillita {
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    height: 88px;
+}
+.rollo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 74px;
+}
+.doblada {
+    opacity: 0;
+}
+.desplegada {
+    animation: desdoblar 0.75s cubic-bezier(0.3, 1.25, 0.5, 1);
+    transform-origin: 50% 0;
+}
+@keyframes desdoblar {
+    from {
+        opacity: 0;
+        transform: perspective(1500px) rotateX(-74deg) scaleX(0.86);
+    }
+    45% {
+        opacity: 1;
+    }
+    to {
+        transform: perspective(1500px) rotateX(0);
+    }
+}
+
+/* El patio */
+.viva .escena__astro {
+    cursor: pointer;
+}
+.viva .escena__silueta,
+.viva .escena__casas,
+.viva .escena__toborochi,
+.viva .escena__cerca,
+.viva .escena__nubes {
+    transition: transform 0.35s ease-out;
+}
+.brizna {
+    stroke: var(--cesped-1);
+    stroke-width: 3;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+/* Cercanía: la tinta de cada nivel corre por la fila. */
+.viva .nivel {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color) 24%, transparent), transparent) no-repeat 0 0 / 0
+        100%;
+    transition: background-size 0.55s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.viva .nivel::before {
+    transition: width 0.4s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+.viva .nivel strong {
+    transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.viva .nivel:hover {
+    background-size: 100% 100%;
+}
+.viva .nivel:hover::before {
+    width: 20px;
+}
+.viva .nivel:hover strong {
+    transform: translateX(12px);
+}
+
+/* Teléfono */
+.viva .telefono__pantalla {
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+}
+.viva .telefono .nota {
+    position: relative;
+    background: var(--papel);
+}
+.telefono__linea b {
+    display: inline-block;
+}
+.buscando .telefono__linea b {
+    animation: pulsar-boton 0.6s ease-out;
+}
+@keyframes pulsar-boton {
+    30% {
+        transform: scale(0.82);
+        opacity: 0.5;
+    }
+    60% {
+        transform: scale(1.12);
+    }
+}
+
+/* Rutas */
+.con-ruta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0 clamp(24px, 5vw, 70px);
+    align-items: center;
+}
+.con-ruta h2 {
+    grid-column: 1 / -1;
+}
+.ruta {
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+    overflow: visible;
+}
+.ruta text {
+    font: 700 19px var(--letra-titular);
+    fill: var(--tinta);
+}
+.ruta__rio {
+    fill: none;
+    stroke: var(--nivel-nacional);
+    stroke-width: 17;
+    opacity: 0.3;
+}
+.ruta__tronco {
+    stroke: var(--madera);
+    stroke-width: 4;
+}
+.ruta__copa {
+    fill: var(--cesped-2);
+}
+.ruta__borde,
+.ruta__asfalto,
+.ruta__linea {
+    fill: none;
+    stroke-linecap: round;
+}
+.ruta__borde {
+    stroke: var(--vereda);
+    stroke-width: 33;
+}
+.ruta__asfalto {
+    stroke: var(--calle);
+    stroke-width: 26;
+}
+.ruta__linea {
+    stroke: #e9e2c8;
+    stroke-width: 2.5;
+    stroke-dasharray: 13 11;
+}
+.ruta__parada {
+    fill: var(--papel-hoja);
+    stroke: var(--tinta);
+    stroke-width: 5;
+}
+.ruta__bloqueo {
+    cursor: pointer;
+}
+.ruta__aviso {
+    fill: var(--alerta);
+    opacity: 0.25;
+    animation: avisar 1.5s ease-out infinite;
+}
+@keyframes avisar {
+    from {
+        r: 12px;
+        opacity: 0.5;
+    }
+    to {
+        r: 52px;
+        opacity: 0;
+    }
+}
+.ruta__piedra {
+    fill: #8d8577;
+    stroke: #4a453d;
+    stroke-width: 2;
+}
+.ruta__cartel {
+    transition:
+        transform 0.5s,
+        opacity 0.5s;
+}
+.ruta__cartel path {
+    stroke: #4a453d;
+    stroke-width: 4;
+}
+.ruta__cartel .ruta__rombo {
+    fill: #f2b233;
+    stroke: #1c1a17;
+    stroke-width: 2.5;
+}
+.ruta .ruta__cartel text {
+    fill: #1c1a17;
+    font-size: 20px;
+}
+.levantado {
+    pointer-events: none;
+}
+.levantado .ruta__cartel {
+    opacity: 0;
+    transform: rotate(80deg);
+}
+.levantado .ruta__aviso {
+    animation: none;
+    opacity: 0;
+}
+.micro__caja {
+    fill: var(--nivel-ciudad);
+    stroke: #22201d;
+    stroke-width: 2;
+}
+.micro__franja {
+    fill: #f7f2e4;
+}
+.micro__ventana {
+    fill: #cfe6f3;
+}
+.micro__bultos {
+    fill: #c79a5a;
+    stroke: #22201d;
+    stroke-width: 1.5;
+}
+.micro__rueda {
+    fill: #22201d;
+    stroke: #b4ab98;
+    stroke-width: 2;
+}
+.frenado .ruta__bloqueo .ruta__cartel {
+    animation: temblar 0.5s ease-in-out infinite alternate;
+}
+@keyframes temblar {
+    from {
+        transform: rotate(-5deg);
+    }
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+/* Rotativa: el rodillo baja y deja la lista impresa. */
+.rotativa {
+    position: relative;
+}
+.rotativa:not(.imprimiendo) .medios__lista {
+    clip-path: inset(0 0 100% 0);
+}
+.rodillo {
+    position: absolute;
+    left: -14px;
+    right: -14px;
+    height: 34px;
+    margin-top: -17px;
+    border-radius: 17px;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 46px, rgba(255, 255, 255, 0.13) 46px 48px),
+        linear-gradient(#77716a, #2a2723 45%, #0f0e0d);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.5s;
+}
+.rotativa:not(.imprimiendo) .rodillo,
+.impresa .rodillo {
+    opacity: 0;
+}
+.medio {
+    display: inline-block;
+    background: linear-gradient(transparent 12%, color-mix(in srgb, #ffd54a 70%, transparent) 12% 88%, transparent 88%)
+        no-repeat 0 0 / 0 100%;
+    transition:
+        scale 0.18s ease-out,
+        color 0.18s,
+        background-size 0.45s ease-out;
+}
+[data-tema="oscuro"] .medio {
+    background-image: linear-gradient(transparent 12%, #8a6d12 12% 88%, transparent 88%);
+}
+.medio.leido {
+    background-size: 100% 100%;
+}
+.medio.cerca {
+    position: relative;
+    z-index: 1;
+    color: var(--tinta-medio);
+}
+
+/* Clasificados recortables */
+.viva .aviso {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.viva .aviso::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 2px dashed var(--tinta-tenue);
+    pointer-events: none;
+}
+.viva .aviso:hover {
+    transform: rotate(-0.7deg) scale(1.012);
+}
+.tijera {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 40px;
+    pointer-events: none;
+    offset-path: inset(10px);
+    offset-rotate: auto;
+    animation: recortar 26s linear infinite;
+}
+.tijera path,
+.tijera circle {
+    fill: var(--papel-hoja);
+    stroke: var(--tinta);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+.tijera .tijera__brazo {
+    stroke-width: 3;
+}
+.tijera__hoja {
+    animation: cortar-a 0.42s ease-in-out infinite alternate;
+}
+.tijera__hoja--b {
+    animation-name: cortar-b;
+}
+@keyframes recortar {
+    to {
+        offset-distance: 100%;
+    }
+}
+@keyframes cortar-a {
+    from {
+        transform: rotate(-20deg);
+    }
+    to {
+        transform: rotate(2deg);
+    }
+}
+@keyframes cortar-b {
+    from {
+        transform: rotate(20deg);
+    }
+    to {
+        transform: rotate(-2deg);
+    }
+}
+
+/* Manchas de tinta */
+.mancha {
+    position: absolute;
+    z-index: 4;
+    width: 120px;
+    margin: -60px 0 0 -60px;
+    fill: var(--color-nivel);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    animation: manchar 2.6s forwards;
+}
+[data-tema="oscuro"] .mancha {
+    mix-blend-mode: screen;
+}
+@keyframes manchar {
+    0% {
+        transform: scale(0.1);
+    }
+    7% {
+        transform: scale(1.15);
+    }
+    11%,
+    45% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Preguntas: se abren deslizando */
+@supports (interpolate-size: allow-keywords) {
+    .viva {
+        interpolate-size: allow-keywords;
+    }
+    .viva details::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+            height 0.35s ease,
+            content-visibility 0.35s allow-discrete;
+    }
+    .viva details[open]::details-content {
+        height: auto;
+    }
+}
+@media (max-width: 800px) {
+    .con-ruta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ruta {
+        max-width: 340px;
+        margin: 10px 0 24px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

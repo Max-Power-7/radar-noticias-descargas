@@ -118,6 +118,9 @@ const patio = crearPatio({ svg, contenedor: $("#escena"), alAbrir: abrir });
 // construir.mjs pasa los estilos en línea a data-estilo; así la página admite una CSP sin 'unsafe-inline'.
 for (const nodo of svg.querySelectorAll("[data-estilo]")) nodo.style.cssText = nodo.dataset.estilo;
 
+// vida.js suelta aves al tocar el cielo.
+window.patioRadar = patio;
+
 let enCesped = [];
 
 /** Reparte los periódicos que caben. */
